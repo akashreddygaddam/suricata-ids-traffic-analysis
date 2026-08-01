@@ -7,47 +7,64 @@ A home-lab Network Intrusion Detection System built with **Suricata**, deployed 
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Category](https://img.shields.io/badge/Blue%20Team-Detection%20Engineering-red)
 
+## Background & Approach
+
+Network Intrusion Detection Systems (IDS) inspect live traffic against a database of known attack patterns called **signatures**. Suricata, an open-source IDS/IPS engine, is used in real SOC environments alongside commercial tools like Cisco Firepower and Palo Alto's threat prevention.
+
+This project was built to understand detection from the inside — not just running Suricata, but tuning it, generating real attack traffic against it, and root-causing *why* certain attacks were or weren't detected. Two concepts were central to that process:
+
+- **HOME_NET / EXTERNAL_NET** — Suricata rules are directional. Many signatures only fire when traffic originates from outside the "protected" network (`$EXTERNAL_NET`). If the attacker's IP is accidentally included inside `HOME_NET`, those rules silently never match.
+- **Signature thresholds** — many scan-detection rules require a minimum number of connection attempts within a time window before alerting, to avoid false positives from normal traffic.
+
+Understanding these two mechanics was the difference between a lab that "looked like it was working" and one that actually demonstrated real detection engineering.
+
 ## Overview
 
-This project simulates a small enterprise network segment monitored by a Suricata sensor. An attacker machine (Kali Linux) was used to generate real reconnaissance, scanning, and brute-force traffic against a target host, while Suricata — loaded with the full Emerging Threats Open ruleset (~52,000 signatures) — inspected traffic live and generated alerts. A Python script then parses those alerts into attacker summaries, signature breakdowns, and timeline charts.
+This project simulates a small network segment monitored by a Suricata sensor. An attacker machine (Kali Linux) generated real reconnaissance, scanning, and brute-force traffic against a target host, while Suricata — loaded with the full Emerging Threats Open ruleset (~52,000 signatures) — inspected traffic live and generated alerts. A Python script then parses those alerts into attacker summaries, signature breakdowns, and timeline charts.
 
-**Why this project:** Standing up detection tooling and understanding *why* alerts do or don't fire is core Tier 1 SOC work — this project focuses on that detection-and-triage side, complementing my [Cowrie SSH Honeypot project](https://github.com/akashreddygaddam/cowrie-ssh-honeypot), which focuses on deception and attacker behavior capture.
+**Why this project:** understanding *why* alerts do or don't fire is core Tier 1 SOC work — this project focuses on that detection-and-triage side, complementing my [Cowrie SSH Honeypot project](https://github.com/akashreddygaddam/cowrie-ssh-honeypot), which focuses on deception and attacker behavior capture.
 
 ## Architecture
-┌─────────────────┐ ┌──────────────────────┐
-│ Kali Linux │ ───► │ Ubuntu Sensor VM │
-│ (Attacker) │ │ Suricata IDS │
-│ 192.168.50.20 │ │ 192.168.50.10 │
-└─────────────────┘ │ Interface: ens33 │
-│ Ruleset: ET Open │
-│ (52,000+ signatures) │
-└──────────┬───────────┘
-│
-▼
-/var/log/suricata/eve.json
-│
-▼
-suricata_report.py (Python)
-│
-┌─────────────┼─────────────┐
-▼ ▼ ▼
-alerts_report.csv top_signatures.png alert_timeline.png
 
-All VMs run on an isolated VMware **Host-only network (VMnet2, 192.168.50.0/24)** — no traffic leaves the lab, and the Sensor uses a second NAT-connected adapter solely for rule updates.
+The lab runs on an isolated VMware host-only network — no traffic leaves the segment.
+
+- **Kali Linux (attacker)** — `192.168.50.20` — runs Nmap scans and Hydra brute-force attempts
+- **Ubuntu Sensor VM** — `192.168.50.10` — runs Suricata on interface `ens33`, `HOME_NET` scoped to itself (`/32`), 52,000+ Emerging Threats signatures loaded
+- Suricata writes alerts to `/var/log/suricata/eve.json`
+- `suricata_report.py` parses that log into a CSV report and two charts (top signatures, alert timeline)
+
+The Sensor also has a second NAT-connected adapter (not part of the lab traffic) used only for downloading rule updates.
 
 ## Attack Scenarios Tested
 
-| Attack Type | Tool | Signature Triggered |
-|---|---|---|
-| TCP SYN scan | `nmap -sS` | ET SCAN Potential SSH Scan |
-| NULL / Xmas scan | `nmap -sN` / `-sX` | (evasion technique — see Lessons Learned) |
-| OS & service detection | `nmap -sV -O` | SURICATA ICMPv4 unknown code |
-| Vulnerability scan | `nmap --script vuln` | ET SCAN Suspicious inbound to MySQL/PostgreSQL/MSSQL/Oracle SQL, ET SCAN Potential VNC Scan |
-| SSH brute-force | `hydra` (8 parallel threads) | ET SCAN Potential SSH Scan |
-| Host fingerprinting | Kali DHCP request | ET INFO Possible Kali Linux hostname in DHCP Request Packet |
+| # | Attack Type | Tool | Signature Triggered |
+|---|---|---|---|
+| 1 | TCP SYN scan | `nmap -sS` | ET SCAN Potential SSH Scan |
+| 2 | NULL / Xmas scan | `nmap -sN` / `-sX` | Evasion technique — see Key Findings |
+| 3 | OS & service detection | `nmap -sV -O` | SURICATA ICMPv4 unknown code |
+| 4 | Vulnerability scan | `nmap --script vuln` | ET SCAN Suspicious inbound to MySQL / PostgreSQL / MSSQL / Oracle SQL, ET SCAN Potential VNC Scan |
+| 5 | SSH brute-force | `hydra` (8 parallel threads) | ET SCAN Potential SSH Scan |
+| 6 | Host fingerprinting | Kali DHCP request | ET INFO Possible Kali Linux hostname in DHCP Request Packet |
+
+## Evidence
+
+**Suricata installed and confirmed running (7.0.3, 52,000+ signatures):**
+![Suricata Installed](screenshots/01-suricata-installed.png)
+
+**Root-causing a HOME_NET misconfiguration that was silently blocking detection:**
+![HOME_NET Fix](screenshots/02-homenet-fix-confirmed.png)
+
+**First confirmed detection — a real SSH scan alert from the attacker VM:**
+![First SSH Scan Alert](screenshots/03-first-ssh-scan-alert.png)
+
+**Vulnerability scan triggering multiple database-probe signatures:**
+![Multi-Signature Detection](screenshots/04-multi-signature-detection.png)
+
+**Python report tool summarizing all captured alerts:**
+![Python Report Output](screenshots/05-python-report-output.png)
 
 ## Sample Output
-============================================================
+
 SURICATA ALERT SUMMARY REPORT
 
 Total alerts analyzed: 44
@@ -78,18 +95,27 @@ Severity 3: 20 alerts
 
 ## Key Findings / What I Learned
 
-- **HOME_NET misconfiguration silently breaks detection.** My first several attack runs produced *zero* alerts even though traffic was clearly reaching the sensor. The root cause: Suricata's default `HOME_NET` covered the entire `/24` subnet — including the attacker's own IP — so rules requiring traffic to originate from `$EXTERNAL_NET` never matched. Narrowing `HOME_NET` to just the protected host (`/32`) immediately fixed detection. This is a very common real-world misconfiguration.
-- **Not every attack tool triggers every signature.** A signature specifically written for `libssh`-based brute-force tools never fired against Hydra/OpenSSH traffic, since the client banner didn't match — a good reminder that signature-based detection is pattern-specific, not universal.
-- **Threshold-based rules need enough volume to fire.** The "ET SCAN Potential SSH Scan" rule requires 5 new connections within 120 seconds from one source; a handful of scattered login attempts didn't cross that bar until traffic was consolidated into rapid, parallel connections.
-- **Leftover configuration from other projects can silently break a new one.** An old NAT redirect rule (from a separate SSH honeypot project) was still active on the same VM and was quietly redirecting all SSH traffic away from port 22 — causing "connection refused" errors that looked like a Suricata problem but were actually an nftables leftover.
+- **HOME_NET misconfiguration silently breaks detection.** My first several attack runs produced zero alerts even though traffic was clearly reaching the sensor. The root cause: Suricata's default `HOME_NET` covered the entire `/24` subnet — including the attacker's own IP — so rules requiring traffic to originate from `$EXTERNAL_NET` never matched. Narrowing `HOME_NET` to just the protected host (`/32`) immediately fixed detection.
+- **Not every attack tool triggers every signature.** A signature written specifically for `libssh`-based brute-force tools never fired against Hydra/OpenSSH traffic, since the client banner didn't match — a reminder that signature-based detection is pattern-specific, not universal.
+- **Threshold-based rules need enough volume to fire.** The SSH scan rule requires 5 new connections within 120 seconds from one source; scattered login attempts didn't cross that bar until traffic was consolidated into rapid, parallel connections.
+- **Leftover configuration from other projects can silently break a new one.** An old NAT redirect rule (from a separate SSH honeypot project on the same VM) was quietly redirecting all SSH traffic away from port 22, producing "connection refused" errors that looked like a Suricata problem but were actually an nftables leftover.
 
 ## How to Run This
 
 1. Set up two VMs on an isolated host-only network (VMware or VirtualBox).
-2. Install Suricata on the sensor: `sudo apt install suricata`
+2. Install Suricata on the sensor:
+```bash
+   sudo apt install suricata
+```
 3. Set `HOME_NET` in `/etc/suricata/suricata.yaml` to the protected host only (see `suricata.yaml.example`).
-4. Update rules: `sudo suricata-update`
-5. Run Suricata: `sudo suricata -c /etc/suricata/suricata.yaml -i <interface> -D`
+4. Update rules:
+```bash
+   sudo suricata-update
+```
+5. Run Suricata:
+```bash
+   sudo suricata -c /etc/suricata/suricata.yaml -i <interface> -D
+```
 6. Generate traffic from an attacker VM (Nmap, Hydra, etc.)
 7. Parse the results:
 ```bash
@@ -113,9 +139,16 @@ suricata-ids-traffic-analysis/
 ├── suricata_report.py
 ├── requirements.txt
 ├── suricata.yaml.example
+├── screenshots/
+│ ├── 01-suricata-installed.png
+│ ├── 02-homenet-fix-confirmed.png
+│ ├── 03-first-ssh-scan-alert.png
+│ ├── 04-multi-signature-detection.png
+│ └── 05-python-report-output.png
 ├── sample_logs/
 │ └── eve.json.sample
 └── output/
 ├── alerts_report.csv
 ├── top_signatures.png
 └── alert_timeline.png
+

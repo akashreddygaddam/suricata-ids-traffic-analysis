@@ -26,6 +26,8 @@ This project simulates a small network segment monitored by a Suricata sensor. A
 
 ## Architecture
 
+![Architecture Diagram](architecture-diagram.svg)
+
 The lab runs on an isolated VMware host-only network — no traffic leaves the segment.
 
 - **Kali Linux (attacker)** — `192.168.50.20` — runs Nmap scans and Hydra brute-force attempts
@@ -131,6 +133,21 @@ Severity 3: 20 alerts
 - Attack simulation (reconnaissance, scanning, brute-force) using industry-standard tools
 - Python log parsing, data aggregation, and visualization (pandas, matplotlib)
 - Root-cause troubleshooting of networking and detection misconfigurations
+
+## Future Improvements
+
+- Ship alerts into an ELK stack (Elasticsearch/Logstash/Kibana) for dashboard-based triage instead of static CSV/PNG output
+- Add a Metasploitable2 victim VM to capture real exploitation traffic, not just scanning
+- Write custom Suricata rules for scenarios the default ET Open ruleset doesn't cover
+- Automate the attack + report pipeline with a shell script for one-command lab resets
+
+## Acknowledgments
+
+Built using the free **Emerging Threats Open** ruleset from Proofpoint, and the open-source **Suricata** IDS engine. Lab design and attack scenarios developed independently as a self-directed learning project.
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ## Repo Structure
 

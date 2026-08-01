@@ -1,0 +1,44 @@
+<svg width="700" height="460" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect x="20" y="20" width="660" height="160" rx="16" fill="none" stroke="#888" stroke-width="1"/>
+  <text x="35" y="45" font-size="14" font-weight="bold" fill="#444">Isolated lab network — 192.168.50.0/24</text>
+
+  <rect x="50" y="70" width="200" height="60" rx="8" fill="#F0997B" stroke="#993C1D"/>
+  <text x="150" y="95" font-size="13" text-anchor="middle" fill="#4A1B0C" font-weight="bold">Kali Linux (attacker)</text>
+  <text x="150" y="115" font-size="12" text-anchor="middle" fill="#712B13">192.168.50.20</text>
+
+  <text x="325" y="88" font-size="11" text-anchor="middle" fill="#666">nmap, hydra</text>
+  <line x1="250" y1="100" x2="400" y2="100" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="400" y="70" width="200" height="60" rx="8" fill="#5DCAA5" stroke="#0F6E56"/>
+  <text x="500" y="95" font-size="13" text-anchor="middle" fill="#04342C" font-weight="bold">Ubuntu Sensor VM</text>
+  <text x="500" y="115" font-size="12" text-anchor="middle" fill="#085041">Suricata on ens33, HOME_NET .10/32</text>
+
+  <text x="555" y="200" font-size="11" text-anchor="middle" fill="#666">writes</text>
+  <line x1="500" y1="130" x2="500" y2="220" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="400" y="220" width="200" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56"/>
+  <text x="500" y="246" font-size="13" text-anchor="middle" fill="#04342C" font-weight="bold">eve.json</text>
+
+  <text x="555" y="300" font-size="11" text-anchor="middle" fill="#666">parsed by</text>
+  <line x1="500" y1="264" x2="500" y2="310" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="310" width="260" height="44" rx="8" fill="#AFA9EC" stroke="#3C3489"/>
+  <text x="500" y="336" font-size="13" text-anchor="middle" fill="#26215C" font-weight="bold">suricata_report.py</text>
+
+  <line x1="440" y1="354" x2="150" y2="400" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="354" x2="500" y2="400" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="354" x2="620" y2="400" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="400" width="200" height="44" rx="8" fill="#CECBF6" stroke="#534AB7"/>
+  <text x="150" y="426" font-size="12" text-anchor="middle" fill="#26215C">alerts_report.csv</text>
+
+  <rect x="400" y="400" width="200" height="44" rx="8" fill="#CECBF6" stroke="#534AB7"/>
+  <text x="500" y="426" font-size="12" text-anchor="middle" fill="#26215C">top_signatures.png &amp;</text>
+  <text x="500" y="440" font-size="11" text-anchor="middle" fill="#26215C">alert_timeline.png</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#666"/>
+    </marker>
+  </defs>
+</svg>

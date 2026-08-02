@@ -1,14 +1,5 @@
 # Suricata Network IDS & Traffic Analysis
 
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
-![Suricata](https://img.shields.io/badge/Suricata-7.0.3-orange?style=flat-square&logo=shield&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Focus](https://img.shields.io/badge/Focus-Detection%20Engineering-red?style=flat-square)
-
-</div>
-
 > A home-lab **Network Intrusion Detection System** built with Suricata — deployed to detect and analyze reconnaissance, scanning, and brute-force traffic across an isolated VMware lab network. Includes a custom **Python analysis tool** that turns raw Suricata alerts into a readable summary report, CSV export, and visual charts.
 
 <div align="center">

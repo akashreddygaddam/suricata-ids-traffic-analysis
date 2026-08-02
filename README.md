@@ -169,20 +169,22 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 </a>
 
 ## Repo Structure
+```
 suricata-ids-traffic-analysis/
 ├── README.md
 ├── suricata_report.py
 ├── requirements.txt
 ├── suricata.yaml.example
 ├── screenshots/
-│ ├── 01-suricata-installed.png
-│ ├── 02-homenet-fix-confirmed.png
-│ ├── 03-first-ssh-scan-alert.png
-│ ├── 04-multi-signature-detection.png
-│ └── 05-python-report-output.png
+│   ├── 01-suricata-installed.png
+│   ├── 02-homenet-fix-confirmed.png
+│   ├── 03-first-ssh-scan-alert.png
+│   ├── 04-multi-signature-detection.png
+│   └── 05-python-report-output.png
 ├── sample_logs/
-│ └── eve.json.sample
+│   └── eve.json.sample
 └── output/
-├── alerts_report.csv
-├── top_signatures.png
-└── alert_timeline.png
+    ├── alerts_report.csv
+    ├── top_signatures.png
+    └── alert_timeline.png
+```

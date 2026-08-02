@@ -10,8 +10,6 @@
 
 </div>
 
-**Related project:** [Cowrie SSH Honeypot](https://github.com/akashreddygaddam/cowrie-ssh-honeypot) — deception & attacker behavior capture (this project covers the detection side)
-
 ---
 
 ## Background & Approach
@@ -164,8 +162,13 @@ Built using the free **Emerging Threats Open** ruleset from Proofpoint, and the 
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
-## Repo Structure
+## Contributors
 
+<a href="https://github.com/akashreddygaddam/suricata-ids-traffic-analysis/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=akashreddygaddam/suricata-ids-traffic-analysis" />
+</a>
+
+## Repo Structure
 suricata-ids-traffic-analysis/
 ├── README.md
 ├── suricata_report.py
@@ -183,4 +186,3 @@ suricata-ids-traffic-analysis/
 ├── alerts_report.csv
 ├── top_signatures.png
 └── alert_timeline.png
-

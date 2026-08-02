@@ -1,11 +1,27 @@
 # Suricata Network IDS & Traffic Analysis
 
-A home-lab Network Intrusion Detection System built with **Suricata**, deployed to detect and analyze reconnaissance, scanning, and brute-force traffic across an isolated VMware lab network. Includes a custom **Python tool** for parsing raw Suricata alert logs into a readable summary report, CSV export, and visual charts.
+<div align="center">
 
-![Python](https://img.shields.io/badge/python-3.12-blue)
-![Suricata](https://img.shields.io/badge/IDS-Suricata%207.0.3-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Category](https://img.shields.io/badge/Blue%20Team-Detection%20Engineering-red)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Suricata](https://img.shields.io/badge/Suricata-7.0.3-orange?style=flat-square&logo=shield&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-Detection%20Engineering-red?style=flat-square)
+
+</div>
+
+> A home-lab **Network Intrusion Detection System** built with Suricata — deployed to detect and analyze reconnaissance, scanning, and brute-force traffic across an isolated VMware lab network. Includes a custom **Python analysis tool** that turns raw Suricata alerts into a readable summary report, CSV export, and visual charts.
+
+<div align="center">
+
+| 🎯 Attacks Simulated | 🚨 Alerts Captured | 🔍 Signature Types | 🐍 Analysis Tool |
+|:---:|:---:|:---:|:---:|
+| 6 | 44 | 6+ | Python |
+
+</div>
+
+**Related project:** [Cowrie SSH Honeypot](https://github.com/akashreddygaddam/cowrie-ssh-honeypot) — deception & attacker behavior capture (this project covers the detection side)
+
+---
 
 ## Background & Approach
 

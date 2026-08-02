@@ -25,7 +25,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Category](https://img.shields.io/badge/Blue%20Team-Detection%20Engineering-red?style=for-the-badge)
 
-[View Sample Report](output/alerts_report.csv) · [See Screenshots](#evidence) · [Cowrie Honeypot Project](https://github.com/akashreddygaddam/cowrie-ssh-honeypot)
+[View Sample Report](output/alerts_report.csv) · [See Screenshots](#evidence)
 
 </div>
 
@@ -35,7 +35,7 @@
 
 This project simulates a small network segment monitored by a Suricata sensor. An attacker machine (Kali Linux) generated real reconnaissance, scanning, and brute-force traffic against a target host, while Suricata — loaded with the full Emerging Threats Open ruleset (~52,000 signatures) — inspected traffic live and generated alerts. A Python script then parses those alerts into attacker summaries, signature breakdowns, and timeline charts.
 
-**Why this project:** understanding *why* alerts do or don't fire is core Tier 1 SOC work — this project focuses on that detection-and-triage side, complementing my [Cowrie SSH Honeypot project](https://github.com/akashreddygaddam/cowrie-ssh-honeypot), which focuses on deception and attacker behavior capture.
+**Why this project:** understanding *why* alerts do or don't fire is core Tier 1 SOC work — this project focuses on that detection-and-triage side.
 
 ## Architecture
 

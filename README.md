@@ -9,14 +9,22 @@ A home-lab Network Intrusion Detection System built with **Suricata**, deployed 
 
 ## Background & Approach
 
-Network Intrusion Detection Systems (IDS) inspect live traffic against a database of known attack patterns called **signatures**. Suricata, an open-source IDS/IPS engine, is used in real SOC environments alongside commercial tools like Cisco Firepower and Palo Alto's threat prevention.
+<div align="center">
 
-This project was built to understand detection from the inside — not just running Suricata, but tuning it, generating real attack traffic against it, and root-causing *why* certain attacks were or weren't detected. Two concepts were central to that process:
+# 🛡️ Suricata Network IDS & Traffic Analysis
 
-- **HOME_NET / EXTERNAL_NET** — Suricata rules are directional. Many signatures only fire when traffic originates from outside the "protected" network (`$EXTERNAL_NET`). If the attacker's IP is accidentally included inside `HOME_NET`, those rules silently never match.
-- **Signature thresholds** — many scan-detection rules require a minimum number of connection attempts within a time window before alerting, to avoid false positives from normal traffic.
+**A home-lab Network Intrusion Detection System built with Suricata — detecting and analyzing reconnaissance, scanning, and brute-force traffic, with a custom Python tool for alert triage and reporting.**
 
-Understanding these two mechanics was the difference between a lab that "looked like it was working" and one that actually demonstrated real detection engineering.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Suricata](https://img.shields.io/badge/Suricata-7.0.3-orange?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Category](https://img.shields.io/badge/Blue%20Team-Detection%20Engineering-red?style=for-the-badge)
+
+[View Sample Report](output/alerts_report.csv) · [See Screenshots](#evidence) · [Cowrie Honeypot Project](https://github.com/akashreddygaddam/cowrie-ssh-honeypot)
+
+</div>
+
+---
 
 ## Overview
 
